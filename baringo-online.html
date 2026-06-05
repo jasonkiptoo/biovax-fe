@@ -1,0 +1,1167 @@
+log <!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- <title>Baringo Online — The Voice of the Valley</title> -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,400;0,8..60,600;1,8..60,300;1,8..60,400&family=Barlow+Condensed:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ink: #1a1208;
+        --paper: #f5f0e8;
+        --paper-dark: #ede7d5;
+        --rust: #c0392b;
+        --rust-dark: #96281b;
+        --gold: #c9972b;
+        --gold-light: #e8c56a;
+        --forest: #2d5a27;
+        --muted: #7a6e5f;
+        --rule: #bfb49e;
+      }
+
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: "Source Serif 4", Georgia, serif;
+        background: var(--paper);
+        color: var(--ink);
+        background-image: url("data:image/svg+xml,%3Csvg width='200' height='200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.025'/%3E%3C/svg%3E");
+      }
+
+      /* ── MASTHEAD ── */
+      .masthead {
+        background: var(--ink);
+        color: var(--paper);
+        text-align: center;
+        padding: 0;
+        border-bottom: 4px solid var(--gold);
+      }
+
+      .masthead-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 8px 40px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--gold-light);
+      }
+
+      .masthead-logo {
+        padding: 28px 40px 20px;
+      }
+
+      .masthead-logo .tagline-top {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.25em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 6px;
+      }
+
+      .masthead-logo h1 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(52px, 8vw, 96px);
+        font-weight: 900;
+        line-height: 0.9;
+        letter-spacing: -0.02em;
+        color: var(--paper);
+      }
+
+      .masthead-logo h1 span {
+        color: var(--gold);
+      }
+
+      .masthead-logo .tagline-bottom {
+        font-family: "Source Serif 4", serif;
+        font-style: italic;
+        font-size: 14px;
+        color: rgba(245, 240, 232, 0.6);
+        margin-top: 10px;
+        letter-spacing: 0.05em;
+      }
+
+      /* ── NAV ── */
+      nav {
+        background: var(--rust);
+        display: flex;
+        justify-content: center;
+        gap: 0;
+        overflow-x: auto;
+      }
+
+      nav a {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--paper);
+        text-decoration: none;
+        padding: 12px 22px;
+        border-right: 1px solid rgba(255, 255, 255, 0.15);
+        transition: background 0.2s;
+        white-space: nowrap;
+      }
+
+      nav a:first-child {
+        border-left: 1px solid rgba(255, 255, 255, 0.15);
+      }
+      nav a:hover,
+      nav a.active {
+        background: var(--rust-dark);
+        color: var(--gold-light);
+      }
+
+      /* ── BREAKING TICKER ── */
+      .ticker-wrap {
+        background: var(--gold);
+        padding: 8px 0;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+      }
+
+      .ticker-label {
+        background: var(--ink);
+        color: var(--gold-light);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 4px 14px;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .ticker-content {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 600;
+        color: var(--ink);
+        white-space: nowrap;
+        animation: ticker 30s linear infinite;
+        padding-left: 40px;
+      }
+
+      @keyframes ticker {
+        from {
+          transform: translateX(0);
+        }
+        to {
+          transform: translateX(-50%);
+        }
+      }
+
+      /* ── LAYOUT ── */
+      .container {
+        max-width: 1200px;
+        margin: 0 auto;
+        padding: 0 24px;
+      }
+
+      /* ── HERO ── */
+      .hero {
+        padding: 36px 0 0;
+        border-bottom: 3px double var(--rule);
+        margin-bottom: 36px;
+      }
+
+      .hero-inner {
+        display: grid;
+        grid-template-columns: 1fr 320px;
+        gap: 0;
+      }
+
+      .hero-main {
+        padding-right: 32px;
+        border-right: 1px solid var(--rule);
+      }
+
+      .hero-aside {
+        padding-left: 28px;
+      }
+
+      .category-tag {
+        display: inline-block;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--rust);
+        border-bottom: 2px solid var(--rust);
+        padding-bottom: 2px;
+        margin-bottom: 14px;
+      }
+
+      .hero-main h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(28px, 4vw, 44px);
+        font-weight: 900;
+        line-height: 1.1;
+        letter-spacing: -0.01em;
+        margin-bottom: 16px;
+        color: var(--ink);
+      }
+
+      .hero-main h2:hover {
+        color: var(--rust);
+        cursor: pointer;
+      }
+
+      .hero-deck {
+        font-size: 17px;
+        line-height: 1.65;
+        color: #3d3526;
+        margin-bottom: 18px;
+        font-weight: 300;
+      }
+
+      .byline {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        text-transform: uppercase;
+        color: var(--muted);
+        padding-bottom: 20px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .byline strong {
+        color: var(--rust);
+      }
+      .byline-dot {
+        color: var(--rule);
+      }
+
+      /* Hero image placeholder */
+      .hero-img {
+        width: 100%;
+        aspect-ratio: 16/9;
+        background: linear-gradient(
+          135deg,
+          #2d5a27 0%,
+          #1a3a16 40%,
+          #8b6914 100%
+        );
+        border-radius: 2px;
+        margin-bottom: 20px;
+        position: relative;
+        overflow: hidden;
+        display: flex;
+        align-items: flex-end;
+      }
+
+      .hero-img img {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        z-index: 1;
+      }
+
+      .hero-img-caption {
+        background: rgba(0, 0, 0, 0.55);
+        color: rgba(255, 255, 255, 0.75);
+        font-size: 11px;
+        font-style: italic;
+        padding: 6px 12px;
+        width: 100%;
+        position: relative;
+        z-index: 2;
+      }
+
+      /* Sidebar stories */
+      .sidebar-heading {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--muted);
+        border-top: 2px solid var(--ink);
+        padding-top: 10px;
+        margin-bottom: 20px;
+      }
+
+      .sidebar-story {
+        padding-bottom: 18px;
+        margin-bottom: 18px;
+        border-bottom: 1px solid var(--rule);
+      }
+
+      .sidebar-story:last-child {
+        border-bottom: none;
+      }
+
+      .sidebar-story .category-tag {
+        font-size: 10px;
+        margin-bottom: 8px;
+      }
+
+      .sidebar-story h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 8px;
+        cursor: pointer;
+      }
+
+      .sidebar-story h3:hover {
+        color: var(--rust);
+      }
+
+      .sidebar-story p {
+        font-size: 13px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      /* ── SECTION DIVIDER ── */
+      .section-divider {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        margin: 0 0 28px;
+      }
+
+      .section-divider h2 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.22em;
+        text-transform: uppercase;
+        color: var(--ink);
+        white-space: nowrap;
+      }
+
+      .section-divider::before,
+      .section-divider::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--rule);
+      }
+
+      /* ── ARTICLE GRID ── */
+      .article-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 28px 32px;
+        margin-bottom: 48px;
+      }
+
+      .article-card {
+        border-top: 2px solid var(--ink);
+        padding-top: 16px;
+      }
+
+      .article-card .article-img {
+        width: 100%;
+        aspect-ratio: 4/3;
+        background: linear-gradient(135deg, #c0392b22 0%, #c9972b33 100%);
+        border-radius: 2px;
+        margin-bottom: 14px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .article-card:nth-child(2) .article-img {
+        background: linear-gradient(135deg, #2d5a2733 0%, #c9972b22 100%);
+      }
+      .article-card:nth-child(3) .article-img {
+        background: linear-gradient(135deg, #1a120822 0%, #c0392b22 100%);
+      }
+
+      .article-img-label {
+        position: absolute;
+        bottom: 8px;
+        left: 8px;
+        background: var(--rust);
+        color: white;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+      }
+
+      .article-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 19px;
+        font-weight: 700;
+        line-height: 1.25;
+        margin-bottom: 10px;
+        cursor: pointer;
+      }
+
+      .article-card h3:hover {
+        color: var(--rust);
+      }
+
+      .article-card p {
+        font-size: 14px;
+        line-height: 1.6;
+        color: #3d3526;
+        margin-bottom: 12px;
+      }
+
+      .read-more {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 12px;
+        font-weight: 700;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--rust);
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .read-more::after {
+        content: "→";
+      }
+      .read-more:hover {
+        color: var(--rust-dark);
+      }
+
+      /* ── FEATURED FULL-WIDTH ── */
+      .featured-full {
+        background: var(--ink);
+        color: var(--paper);
+        margin: 0 -24px 48px;
+        padding: 40px 24px;
+      }
+
+      .featured-full .container-inner {
+        max-width: 1152px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: 1fr 380px;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .featured-full .category-tag {
+        color: var(--gold);
+        border-color: var(--gold);
+      }
+
+      .featured-full h2 {
+        font-family: "Playfair Display", serif;
+        font-size: clamp(24px, 3vw, 36px);
+        font-weight: 900;
+        line-height: 1.15;
+        margin-bottom: 16px;
+        color: var(--paper);
+        cursor: pointer;
+      }
+
+      .featured-full h2:hover {
+        color: var(--gold-light);
+      }
+
+      .featured-full p {
+        font-size: 15px;
+        line-height: 1.7;
+        color: rgba(245, 240, 232, 0.75);
+        margin-bottom: 20px;
+      }
+
+      .featured-full .byline {
+        color: rgba(245, 240, 232, 0.5);
+        border-color: rgba(255, 255, 255, 0.15);
+      }
+
+      .stats-box {
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+        border-top: 3px solid var(--gold);
+        padding: 24px;
+        border-radius: 2px;
+      }
+
+      .stats-box h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--gold);
+        margin-bottom: 20px;
+      }
+
+      .stat-row {
+        display: flex;
+        justify-content: space-between;
+        align-items: baseline;
+        padding: 10px 0;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+      }
+
+      .stat-row:last-child {
+        border-bottom: none;
+      }
+
+      .stat-label {
+        font-size: 12px;
+        color: rgba(245, 240, 232, 0.6);
+      }
+
+      .stat-value {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--gold-light);
+      }
+
+      .stat-note {
+        font-size: 11px;
+        color: rgba(245, 240, 232, 0.4);
+        font-style: italic;
+      }
+
+      /* ── OPINION / ANALYSIS ── */
+      .opinion-strip {
+        background: var(--paper-dark);
+        border-top: 3px solid var(--gold);
+        border-bottom: 1px solid var(--rule);
+        padding: 28px 0;
+        margin-bottom: 48px;
+      }
+
+      .opinion-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 32px;
+      }
+
+      .opinion-card {
+        display: flex;
+        gap: 16px;
+      }
+
+      .opinion-avatar {
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        background: var(--rust);
+        flex-shrink: 0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        font-weight: 700;
+        color: white;
+      }
+
+      .opinion-card h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        font-weight: 700;
+        font-style: italic;
+        line-height: 1.3;
+        margin-bottom: 6px;
+        cursor: pointer;
+      }
+
+      .opinion-card h3:hover {
+        color: var(--rust);
+      }
+
+      .opinion-author {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        color: var(--muted);
+      }
+
+      /* ── NEWSLETTER ── */
+      .newsletter {
+        background: var(--forest);
+        color: var(--paper);
+        padding: 40px;
+        margin-bottom: 48px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-radius: 2px;
+      }
+
+      .newsletter::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(
+            ellipse at 20% 50%,
+            rgba(201, 151, 43, 0.15) 0%,
+            transparent 60%
+          ),
+          radial-gradient(
+            ellipse at 80% 50%,
+            rgba(192, 57, 43, 0.1) 0%,
+            transparent 60%
+          );
+      }
+
+      .newsletter h3 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 900;
+        margin-bottom: 8px;
+        position: relative;
+      }
+
+      .newsletter p {
+        font-size: 14px;
+        color: rgba(245, 240, 232, 0.7);
+        margin-bottom: 24px;
+        position: relative;
+      }
+
+      .newsletter-form {
+        display: flex;
+        gap: 0;
+        max-width: 480px;
+        margin: 0 auto;
+        position: relative;
+      }
+
+      .newsletter-form input {
+        flex: 1;
+        padding: 12px 18px;
+        background: rgba(255, 255, 255, 0.1);
+        border: 1px solid rgba(255, 255, 255, 0.3);
+        border-right: none;
+        color: white;
+        font-family: "Source Serif 4", serif;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .newsletter-form input::placeholder {
+        color: rgba(255, 255, 255, 0.4);
+      }
+
+      .newsletter-form button {
+        padding: 12px 24px;
+        background: var(--gold);
+        color: var(--ink);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+
+      .newsletter-form button:hover {
+        background: var(--gold-light);
+      }
+
+      /* ── FOOTER ── */
+      footer {
+        background: var(--ink);
+        color: rgba(245, 240, 232, 0.6);
+        padding: 48px 0 24px;
+      }
+
+      .footer-grid {
+        display: grid;
+        grid-template-columns: 2fr 1fr 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 40px;
+      }
+
+      .footer-brand h2 {
+        font-family: "Playfair Display", serif;
+        font-size: 28px;
+        font-weight: 900;
+        color: var(--paper);
+        margin-bottom: 10px;
+      }
+
+      .footer-brand h2 span {
+        color: var(--gold);
+      }
+
+      .footer-brand p {
+        font-size: 13px;
+        line-height: 1.7;
+        margin-bottom: 16px;
+      }
+
+      .footer-email {
+        color: var(--gold);
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 13px;
+        letter-spacing: 0.05em;
+      }
+
+      footer h4 {
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        font-weight: 800;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--paper);
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        padding-bottom: 10px;
+        margin-bottom: 16px;
+      }
+
+      footer ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      footer ul li a {
+        color: rgba(245, 240, 232, 0.6);
+        text-decoration: none;
+        font-size: 13px;
+        transition: color 0.2s;
+      }
+
+      footer ul li a:hover {
+        color: var(--gold);
+      }
+
+      .footer-bottom {
+        border-top: 1px solid rgba(255, 255, 255, 0.08);
+        padding-top: 20px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        font-family: "Barlow Condensed", sans-serif;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+      }
+
+      .footer-bottom a {
+        color: var(--gold);
+        text-decoration: none;
+      }
+
+      /* Responsive */
+      @media (max-width: 900px) {
+        .hero-inner {
+          grid-template-columns: 1fr;
+        }
+        .hero-main {
+          padding-right: 0;
+          border-right: none;
+          border-bottom: 1px solid var(--rule);
+          padding-bottom: 28px;
+          margin-bottom: 28px;
+        }
+        .article-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+        .featured-full .container-inner {
+          grid-template-columns: 1fr;
+        }
+        .stats-box {
+          display: none;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .article-grid {
+          grid-template-columns: 1fr;
+        }
+        .opinion-grid {
+          grid-template-columns: 1fr;
+        }
+        .footer-grid {
+          grid-template-columns: 1fr;
+        }
+        .masthead-top {
+          display: none;
+        }
+        nav a {
+          padding: 10px 14px;
+          font-size: 11px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <!-- MASTHEAD -->
+    <header class="masthead">
+      <div class="masthead-top">
+        <span>Monday, April 27, 2026</span>
+        <span>Baringo County, Kenya</span>
+        <span>Weather: Kabarnet 24°C ☀️</span>
+      </div>
+      <div class="masthead-logo">
+        <div class="tagline-top">
+          Est. 2024 · Independent Community Journalism
+        </div>
+        <h1>Baringo <span>Online</span></h1>
+        <div class="tagline-bottom">
+          <!-- The Voice of the Valley · Sauti ya Bonde -->
+        </div>
+      </div>
+    </header>
+
+    <!-- NAV -->
+    <nav>
+      <a href="#" class="active">Home</a>
+      <a href="#">Politics</a>
+      <a href="#">Health</a>
+      <a href="#">County Budget</a>
+      <a href="#">Business</a>
+      <a href="#">Education</a>
+      <a href="#">Community</a>
+      <a href="#">Opinion</a>
+      <a href="#">About</a>
+    </nav>
+
+    <!-- TICKER -->
+    <div class="ticker-wrap">
+      <span class="ticker-label">Breaking</span>
+      <div class="ticker-content">
+        Kamket spotted with Makilap raising 2027 realignment questions
+        &nbsp;•&nbsp; Dr. Cheptinga proposes KSh 3.2B health budget overhaul for
+        Baringo &nbsp;•&nbsp; Hillary Ngetich enters Mogotio parliamentary race
+        &nbsp;•&nbsp; Baringo County records 420 new cancer cases annually,
+        proposal urges oncology unit &nbsp;•&nbsp; Kamket spotted with Makilap
+        raising 2027 realignment questions &nbsp;•&nbsp; Dr. Cheptinga proposes
+        KSh 3.2B health budget overhaul for Baringo &nbsp;•&nbsp; Hillary
+        Ngetich enters Mogotio parliamentary race &nbsp;•&nbsp; Baringo County
+        records 420 new cancer cases annually, proposal urges oncology unit
+      </div>
+    </div>
+
+    <!-- HERO -->
+    <main>
+      <div class="container">
+        <section class="hero">
+          <div class="hero-inner">
+            <div class="hero-main">
+              <span class="category-tag">Politics</span>
+              <h2>Has Kamket Jumped Off the 5G Political Bandwagon?</h2>
+              <p class="hero-deck">
+                Recently, William Kamket, the MP for Tiaty Constituency, appears
+                to be undergoing political soul-searching — spotted spending
+                time with former nemesis Joseph Makilap in what analysts are
+                calling a decisive shift ahead of 2027.
+              </p>
+              <div class="byline">
+                <span>By <strong>Via Bett Manuel KE</strong></span>
+                <span class="byline-dot">·</span>
+                <span>April 18, 2026</span>
+                <span class="byline-dot">·</span>
+                <span>5 min read</span>
+              </div>
+              <div class="hero-img">
+                <img src="https://www.gettyimages.com/photos/dummy-expression" alt="Kamket campaign image" style="width: 100%; height: 100%; object-fit: cover;" />
+                <div class="hero-img-caption">Kamket in campaign trail image</div>
+              </div>
+            </div>
+
+            <aside class="hero-aside">
+              <div class="sidebar-heading">More Top Stories</div>
+
+              <div class="sidebar-story">
+                <span class="category-tag">Health</span>
+                <h3>
+                  From Per Diems to Patients: Why Baringo Must Rewrite Its
+                  Budget to Save Lives
+                </h3>
+                <p>
+                  A bold proposal by Dr. Cheptinga K. Philip challenges county
+                  leaders to redirect KSh 3.2 billion toward healthcare —
+                  without new taxes.
+                </p>
+              </div>
+
+              <div class="sidebar-story">
+                <span class="category-tag">Politics</span>
+                <h3>
+                  Ngetich Enters Mogotio Race, Unsettling Kiborek's Ambitions
+                </h3>
+                <p>
+                  The emergence of political newcomer Hillary Ngetich may force
+                  Kiborek to defend his own seat, leaving Senator Chemitei
+                  politically exposed.
+                </p>
+              </div>
+
+              <div class="sidebar-story">
+                <span class="category-tag">County</span>
+                <h3>
+                  Arror Bloc Emerges as Potential Kingmaker in 2027 Baringo
+                  Governor Race
+                </h3>
+                <p>
+                  Observers say an alignment with the influential Arror bloc
+                  could prove decisive in the county's upcoming political
+                  landscape.
+                </p>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <!-- SECTION: LATEST -->
+        <div class="section-divider"><h2>Latest Stories</h2></div>
+
+        <div class="article-grid">
+          <div class="article-card">
+            <div class="article-img">
+              <span class="article-img-label">Politics</span>
+            </div>
+            <span class="category-tag">Politics</span>
+            <h3>5G Formation Shows Cracks as Key Allies Drift</h3>
+            <p>
+              The 5G political camp allied to Reuben Kiborek faces mounting
+              pressure as internal disagreements over the Women Rep seat
+              surface...
+            </p>
+            <a href="#" class="read-more">Read Full Story</a>
+          </div>
+
+          <div class="article-card">
+            <div class="article-img">
+              <span class="article-img-label">Health</span>
+            </div>
+            <span class="category-tag">Health</span>
+            <h3>
+              County Spends KSh 317M on Travel — Less Goes to All Hospitals
+              Combined
+            </h3>
+            <p>
+              A damning breakdown of Baringo's KSh 8 billion budget reveals
+              health receives just KSh 900 million while the Governor's Office
+              consumes KSh 3.6 billion...
+            </p>
+            <a href="#" class="read-more">Read Full Story</a>
+          </div>
+
+          <div class="article-card">
+            <div class="article-img">
+              <span class="article-img-label">Education</span>
+            </div>
+            <span class="category-tag">Community</span>
+            <h3>
+              Kamket Remarks at Kinyach Secondary Fuel Gubernatorial Speculation
+            </h3>
+            <p>
+              During a Thanksgiving ceremony, Kamket jokingly claimed the Women
+              Rep title while Makilap gleefully expressed interest in the
+              governor's seat...
+            </p>
+            <a href="#" class="read-more">Read Full Story</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- FEATURED DARK SECTION -->
+      <div class="featured-full">
+        <div class="container-inner">
+          <div>
+            <span class="category-tag">Budget & Healthcare</span>
+            <h2>
+              From Consumption to Cure: The KSh 3.2 Billion Plan to Transform
+              Baringo Health
+            </h2>
+            <p>
+              Dr. Cheptinga's landmark proposal outlines a roadmap to unlock
+              over KSh 1.3 billion within six months — through travel bans,
+              payroll audits, and renegotiated medical supply debts — channeling
+              funds into an ICU, oncology unit, and telemedicine for remote
+              areas.
+            </p>
+            <div class="byline">
+              <span>By <strong>Baringo Online Desk</strong></span>
+              <span class="byline-dot" style="color: rgba(255, 255, 255, 0.2)"
+                >·</span
+              >
+              <span>April 18, 2026</span>
+            </div>
+          </div>
+          <div class="stats-box">
+            <h4>Baringo By The Numbers</h4>
+            <div class="stat-row">
+              <span class="stat-label">Total County Budget</span>
+              <div style="text-align: right">
+                <div class="stat-value">KSh 8B</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Current Health Allocation</span>
+              <div style="text-align: right">
+                <div class="stat-value">KSh 900M</div>
+                <div class="stat-note">11% of budget</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Travel Expenditure</span>
+              <div style="text-align: right">
+                <div class="stat-value">KSh 317M</div>
+                <div class="stat-note">More than all hospitals</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Proposed Health Budget</span>
+              <div style="text-align: right">
+                <div class="stat-value">KSh 3.2B</div>
+                <div class="stat-note">40% target</div>
+              </div>
+            </div>
+            <div class="stat-row">
+              <span class="stat-label">Annual Cancer Cases</span>
+              <div style="text-align: right">
+                <div class="stat-value">420</div>
+                <div class="stat-note">280 deaths / year</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- OPINION STRIP -->
+      <div class="container">
+        <div
+          class="opinion-strip"
+          style="margin: 0 -24px 48px; padding: 28px 24px"
+        >
+          <div style="max-width: 1152px; margin: 0 auto">
+            <div class="section-divider" style="margin-bottom: 24px">
+              <h2>Opinion & Analysis</h2>
+            </div>
+            <div class="opinion-grid">
+              <div class="opinion-card">
+                <div class="opinion-avatar">B</div>
+                <div>
+                  <h3>
+                    Why Baringo's Budget Is a Moral Crisis, Not Just a Numbers
+                    Problem
+                  </h3>
+                  <div class="opinion-author">
+                    Opinion · Baringo Online Editorial Board
+                  </div>
+                </div>
+              </div>
+              <div class="opinion-card">
+                <div class="opinion-avatar" style="background: var(--forest)">
+                  M
+                </div>
+                <div>
+                  <h3>
+                    The 2027 Realignment: What the Kamket-Makilap "Honeymoon"
+                    Means for Baringo Politics
+                  </h3>
+                  <div class="opinion-author">
+                    Analysis · Via Bett Manuel KE
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- NEWSLETTER -->
+        <div class="newsletter">
+          <h3>Stay Informed. Stay Connected.</h3>
+          <p>
+            Get Baringo's most important stories delivered to your inbox every
+            morning.
+          </p>
+          <div class="newsletter-form">
+            <input type="email" placeholder="your@email.com" />
+            <button>Subscribe</button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <h2>Baringo <span>Online</span></h2>
+            <p>
+              Independent community journalism serving the people of Baringo
+              County. Committed to accountability, accuracy, and amplifying
+              voices from the valley.
+            </p>
+            <div class="footer-email">onlinebaringoke@gmail.com</div>
+          </div>
+          <div>
+            <h4>Sections</h4>
+            <ul>
+              <li><a href="#">Politics</a></li>
+              <li><a href="#">Health</a></li>
+              <li><a href="#">County Budget</a></li>
+              <li><a href="#">Education</a></li>
+              <li><a href="#">Business</a></li>
+              <li><a href="#">Community</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>More</h4>
+            <ul>
+              <li><a href="#">Opinion</a></li>
+              <li><a href="#">Analysis</a></li>
+              <li><a href="#">Letters to Editor</a></li>
+              <li><a href="#">Photo Essays</a></li>
+              <li><a href="#">Archive</a></li>
+            </ul>
+          </div>
+          <div>
+            <h4>About</h4>
+            <ul>
+              <li><a href="#">About Us</a></li>
+              <li><a href="#">Our Team</a></li>
+              <li><a href="#">Contact</a></li>
+              <li><a href="#">Advertise</a></li>
+              <li><a href="#">Submit a Tip</a></li>
+              <li><a href="#">Privacy Policy</a></li>
+            </ul>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>© 2026 Baringo Online · All Rights Reserved</span>
+          <a href="mailto:onlinebaringoke@gmail.com"
+            >onlinebaringoke@gmail.com</a
+          >
+        </div>
+      </div>
+    </footer>
+  </body>
+</html>
