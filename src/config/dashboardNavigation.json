@@ -1,0 +1,230 @@
+{
+  "dashboards": [
+    {
+      "id": "executive-overview",
+      "name": "Executive Overview",
+      "icon": "HomeIcon",
+      "route": "/dashboard/executive-overview",
+      "component": "ExecutiveOverviewDashboard",
+      "description": "National health overview and key insights",
+      "children": []
+    },
+    {
+      "id": "citizen-engagement",
+      "name": "Citizen Engagement",
+      "icon": "UserGroupIcon",
+      "route": "/dashboard/citizen-engagement",
+      "component": "CitizenEngagementDashboard",
+      "description": "Monitor citizen queries and engagement",
+      "children": [
+        {
+          "id": "whatsapp-queries",
+          "name": "WhatsApp Queries",
+          "icon": "ChatBubbleLeftIcon",
+          "route": "/dashboard/citizen-engagement/whatsapp",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "ussd-analytics",
+          "name": "USSD Analytics",
+          "icon": "PhoneIcon",
+          "route": "/dashboard/citizen-engagement/ussd",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "sms-analytics",
+          "name": "SMS Analytics",
+          "icon": "EnvelopeIcon",
+          "route": "/dashboard/citizen-engagement/sms",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "knowledge-hub",
+      "name": "Knowledge Hub",
+      "icon": "BookOpenIcon",
+      "route": "/dashboard/knowledge-hub",
+      "component": "KnowledgeHubDashboard",
+      "description": "Manage content and editorial workflows",
+      "children": [
+        {
+          "id": "content-management",
+          "name": "Content Management",
+          "icon": "DocumentIcon",
+          "route": "/dashboard/knowledge-hub/content",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "review-workflow",
+          "name": "Review Workflow",
+          "icon": "ClipboardDocumentCheckIcon",
+          "route": "/dashboard/knowledge-hub/review",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "multilingual-content",
+          "name": "Multilingual Content",
+          "icon": "LanguageIcon",
+          "route": "/dashboard/knowledge-hub/multilingual",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "ai-intelligence",
+      "name": "AI Intelligence",
+      "icon": "SparklesIcon",
+      "route": "/dashboard/ai-intelligence",
+      "component": "AIIntelligenceDashboard",
+      "description": "AI classification and governance",
+      "children": [
+        {
+          "id": "classification-center",
+          "name": "Classification Center",
+          "icon": "FunnelIcon",
+          "route": "/dashboard/ai-intelligence/classification",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "misinformation-trends",
+          "name": "Misinformation Trends",
+          "icon": "ExclamationTriangleIcon",
+          "route": "/dashboard/ai-intelligence/trends",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "ai-governance",
+          "name": "AI Governance",
+          "icon": "ShieldCheckIcon",
+          "route": "/dashboard/ai-intelligence/governance",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "public-health",
+      "name": "Public Health Analytics",
+      "icon": "HeartIcon",
+      "route": "/dashboard/public-health",
+      "component": "PublicHealthAnalyticsDashboard",
+      "description": "Coverage and vaccine performance metrics",
+      "children": [
+        {
+          "id": "coverage-analytics",
+          "name": "Coverage Analytics",
+          "icon": "ChartBarIcon",
+          "route": "/dashboard/public-health/coverage",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "geographic-intelligence",
+          "name": "Geographic Intelligence",
+          "icon": "MapPinIcon",
+          "route": "/dashboard/public-health/geographic",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "vaccine-performance",
+          "name": "Vaccine Performance",
+          "icon": "TrendingUpIcon",
+          "route": "/dashboard/public-health/performance",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "operations",
+      "name": "Operations",
+      "icon": "Cog6ToothIcon",
+      "route": "/dashboard/operations",
+      "component": "OperationsDashboard",
+      "description": "CHW operations and alerts",
+      "children": [
+        {
+          "id": "chw-operations",
+          "name": "CHW Operations",
+          "icon": "UserIcon",
+          "route": "/dashboard/operations/chw",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "alerts-signals",
+          "name": "Alerts & Signals",
+          "icon": "BellIcon",
+          "route": "/dashboard/operations/alerts",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "adverse-events",
+          "name": "Adverse Events",
+          "icon": "ExclamationCircleIcon",
+          "route": "/dashboard/operations/adverse-events",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "interoperability",
+      "name": "Interoperability",
+      "icon": "LinkIcon",
+      "route": "/dashboard/interoperability",
+      "component": "InteroperabilityDashboard",
+      "description": "Integration health and data exchange",
+      "children": [
+        {
+          "id": "fhir-explorer",
+          "name": "FHIR Explorer",
+          "icon": "CommandLineIcon",
+          "route": "/dashboard/interoperability/fhir",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "dhis2-sync",
+          "name": "DHIS2 Sync",
+          "icon": "ArrowPathIcon",
+          "route": "/dashboard/interoperability/dhis2",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "openhim-exchange",
+          "name": "OpenHIM Exchange",
+          "icon": "PaperClipIcon",
+          "route": "/dashboard/interoperability/openhim",
+          "component": "ComingSoon"
+        }
+      ]
+    },
+    {
+      "id": "administration",
+      "name": "Administration",
+      "icon": "LockClosedIcon",
+      "route": "/dashboard/administration",
+      "component": "AdministrationDashboard",
+      "description": "User and system management",
+      "children": [
+        {
+          "id": "users",
+          "name": "Users",
+          "icon": "UsersIcon",
+          "route": "/dashboard/administration/users",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "roles",
+          "name": "Roles",
+          "icon": "IdentificationIcon",
+          "route": "/dashboard/administration/roles",
+          "component": "ComingSoon"
+        },
+        {
+          "id": "audit-logs",
+          "name": "Audit Logs",
+          "icon": "DocumentTextIcon",
+          "route": "/dashboard/administration/audit-logs",
+          "component": "ComingSoon"
+        }
+      ]
+    }
+  ]
+}
