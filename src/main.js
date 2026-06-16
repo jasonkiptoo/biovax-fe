@@ -1,5 +1,6 @@
 import { createApp } from 'vue'
 import { createPinia } from 'pinia'
+import VueApexCharts from 'vue3-apexcharts'
 import App from './App.vue'
 import router from './router'
 import './style.css'
@@ -19,6 +20,12 @@ const pinia = createPinia()
  */
 app.use(pinia)
 app.use(router)
+
+/**
+ * Register ApexCharts
+ */
+app.use(VueApexCharts)
+app.component('apexchart', VueApexCharts)
 
 /**
  * Mount app

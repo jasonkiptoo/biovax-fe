@@ -23,7 +23,7 @@
             :class="[
               'flex items-center justify-between px-4 py-2 rounded-lg cursor-pointer transition-colors duration-200',
               isItemActive(item.route)
-                ? 'bg-blue-700 text-white'
+                ? 'bg-transparent-700 text-white'
                 : 'text-blue-100 hover:bg-blue-800'
             ]"
           >
@@ -32,7 +32,7 @@
               class="flex items-center gap-3 flex-1"
             >
               <component :is="getIcon(item.icon)" class="w-5 h-5" />
-              <span>{{ item.name }}</span>
+              <span class="">{{ item.name }}</span>
             </router-link>
             <!-- Expand/Collapse Arrow -->
             <component
