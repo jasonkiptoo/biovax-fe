@@ -1,4 +1,4 @@
-# First - FinTech Subscription Platform
+# Biovax 
 
 ## Requirements
 Ensure the following software is installed before running the application.
@@ -34,9 +34,6 @@ This command installs all required project dependencies.
 ### 2. Configure Environment Variables
 Create a `.env` file in the project root directory and add the following configuration:
 
-```
-VITE_API_BASE_URL=https://mawingu.cbaloop.com/cba/api/v1
-```
 
 ---
 
