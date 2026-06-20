@@ -1,5 +1,5 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import { useAuthStore } from '../stores/authStore'
+import { useAuthStore } from '@/stores'
 import LoginView from '../views/LoginView.vue'
 import DashboardLayout from '../components/layout/DashboardLayout.vue'
 import ExecutiveOverviewDashboard from '../components/dashboard/ExecutiveOverviewDashboard.vue'
@@ -30,7 +30,7 @@ const routes = [
   {
     path: '/dashboard',
     component: DashboardLayout,
-    meta: { requiresAuth: false },
+    meta: { requiresAuth: true },
     children: [
       {
         path: 'executive-overview',
@@ -264,13 +264,24 @@ router.beforeEach((to, from, next) => {
   }
 
   // Check if route requires authentication
-  if (to.meta.requiresAuth && !authStore.isLoggedIn) {
-    // Redirect to login if not authenticated
-    next('/login')
-  } else if (to.path === '/login' && authStore.isLoggedIn) {
-    // Redirect to dashboard if already logged in
-    next('/')
-  } else {
+  // Default to true (protected) unless explicitly set to false
+  const requiresAuth = to.meta.requiresAuth !== false
+
+  // User is not authenticated and trying to access protected route
+  if (requiresAuth && !authStore.isLoggedIn) {
+    // Redirect to login with intended destination
+    next({
+      name: 'Login',
+      query: { redirect: to.fullPath },
+    })
+  }
+  // User is authenticated and trying to access login page
+  else if (to.path === '/login' && authStore.isLoggedIn) {
+    // Redirect to dashboard
+    next('/dashboard/executive-overview')
+  }
+  // Allow navigation
+  else {
     next()
   }
 })

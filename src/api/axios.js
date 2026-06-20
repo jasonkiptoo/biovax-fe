@@ -6,7 +6,7 @@ import { useAuthStore } from '../stores/authStore'
  * Configured for FinTech subscription platform
  */
 const api = axios.create({
-  baseURL: 'https://mawingu.cbaloop.com/cba/api/v1',
+  baseURL: import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1',
   timeout: 10000,
   headers: {
     'Content-Type': 'application/json',

@@ -5,7 +5,7 @@
 <script setup>
 import { RouterView } from 'vue-router'
 import { onMounted } from 'vue'
-import { useAuthStore } from './stores/authStore'
+import { useAuthStore } from './stores/auth.store'
 
 /**
  * App.vue - Root component for BioVax Intelligence Dashboard
@@ -19,7 +19,7 @@ const authStore = useAuthStore()
  * Restore session on app mount
  */
 onMounted(() => {
-  authStore.restoreSession()
+  // authStore.restoreSession()
 })
 </script>
 

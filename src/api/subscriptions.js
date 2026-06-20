@@ -11,7 +11,8 @@ import axios from 'axios'
  * @returns {Promise} Subscription response
  */
 export const subscribeToService = (data) => {
-  return axios.post('https://mawingu.cbaloop.com/cba/api/v1/subscription/subscribe', data, {
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+  return axios.post(`${apiUrl}/subscription/subscribe`, data, {
     timeout: 10000,
     headers: {
       'Content-Type': 'application/json',
@@ -25,7 +26,8 @@ export const subscribeToService = (data) => {
  * @returns {Promise} List of user subscriptions
  */
 export const getUserSubscriptions = (subscriberEmail) => {
-  return axios.get(`https://mawingu.cbaloop.com/cba/api/v1/subscription/subscriptions/${subscriberEmail}`, {
+  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+  return axios.get(`${apiUrl}/subscription/subscriptions/${subscriberEmail}`, {
     timeout: 10000,
     headers: {
       'Content-Type': 'application/json',

@@ -51,7 +51,7 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowDownTrayIcon, ArrowLeftOnRectangleIcon } from '@heroicons/vue/24/outline'
 import { useDashboard } from '@/composables'
-import { useAuthStore } from '@/stores/authStore'
+import { useAuthStore } from '@/stores'
 import { analyticsService } from '@/services'
 
 const router = useRouter()

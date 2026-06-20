@@ -1,226 +1,210 @@
 <template>
-  <div class="min-h-screen bg-gradient-to-br from-primary to-primary-dark flex items-center justify-center p-4 sm:p-6 lg:p-8">
+  <div class="min-h-screen bg-gradient-to-br from-blue-900 to-blue-700 flex items-center justify-center p-4">
     <div class="w-full max-w-md">
       <!-- Logo -->
-      <div class="text-center mb-8 sm:mb-10">
-        <h1 class="text-4xl sm:text-5xl font-bold text-white mb-2">First</h1>
-        <p class="text-orange-100 text-sm sm:text-base">Join our platform</p>
+      <div class="text-center mb-8">
+        <div class="w-16 h-16 bg-blue-400 rounded-lg flex items-center justify-center mx-auto mb-4">
+          <span class="font-bold text-2xl text-white">VX</span>
+        </div>
+        <h1 class="text-4xl font-bold text-white mb-2">Vaccine</h1>
+        <p class="text-blue-200">Intelligence Dashboard</p>
       </div>
 
-      <!-- Register Form -->
-      <div class="bg-white rounded-2xl shadow-2xl p-6 sm:p-8">
-        <h2 class="text-2xl sm:text-3xl font-bold text-gray-800 mb-6">Create Account</h2>
+      <!-- Card -->
+      <div class="bg-white rounded-lg shadow-2xl p-8">
+        <h2 class="text-2xl font-bold text-gray-900 mb-6 text-center">Create Account</h2>
 
-        <form @submit.prevent="handleRegister" class="space-y-4">
-          <!-- Full Name -->
+        <!-- Error Message -->
+        <div
+          v-if="authStore.error"
+          class="mb-4 p-4 bg-red-50 border border-red-200 rounded-lg"
+        >
+          <p class="text-red-800 text-sm">{{ authStore.error }}</p>
+        </div>
+
+        <!-- Form -->
+        <form @submit.prevent="handleRegister" class="space-y-4 max-h-96 overflow-y-auto">
+          <!-- First Name -->
           <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
-            <AppInput v-model="fullName" placeholder="John Doe" :error="errors.fullName" />
+            <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+            <input
+              v-model="formData.firstName"
+              type="text"
+              placeholder="Enter first name"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
+          </div>
+
+          <!-- Last Name -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+            <input
+              v-model="formData.lastName"
+              type="text"
+              placeholder="Enter last name"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
+          </div>
+
+          <!-- Username -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+            <input
+              v-model="formData.username"
+              type="text"
+              placeholder="Choose a username"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
           </div>
 
           <!-- Email -->
           <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Email Address</label>
-            <AppInput
-              v-model="email"
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
+            <input
+              v-model="formData.email"
               type="email"
-              placeholder="your@email.com"
-              :error="errors.email"
-              @blur="validateEmail"
+              placeholder="Enter email"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
             />
           </div>
 
-          <!-- Phone Number -->
+          <!-- Phone -->
           <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
-            <AppInput v-model="phone" placeholder="+254 700 000000" :error="errors.phone" />
+            <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+            <input
+              v-model="formData.phone"
+              type="tel"
+              placeholder="+1234567890"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
+          </div>
+
+          <!-- Country -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+            <input
+              v-model="formData.country"
+              type="text"
+              placeholder="Enter country"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
+          </div>
+
+          <!-- Organization -->
+          <div>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Organization</label>
+            <input
+              v-model="formData.organization"
+              type="text"
+              placeholder="Enter organization"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
           </div>
 
           <!-- Password -->
           <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Password</label>
-            <AppInput v-model="password" type="password" placeholder="Min 8 characters" :error="errors.password" />
-            <p class="text-xs text-gray-500 mt-1">Must contain uppercase, lowercase, and number</p>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Password</label>
+            <input
+              v-model="formData.password"
+              type="password"
+              placeholder="Enter password"
+              class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
+              :disabled="authStore.loading"
+              required
+            />
           </div>
 
-          <!-- Confirm Password -->
-          <div>
-            <label class="block text-sm font-semibold text-gray-700 mb-2">Confirm Password</label>
-            <AppInput v-model="confirmPassword" type="password" placeholder="Confirm password" :error="errors.confirmPassword" />
-          </div>
-
-          <!-- Error Message -->
-          <div v-if="formError" class="p-4 bg-red-50 border-l-4 border-red-500 text-red-700 text-sm rounded">
-            <p class="font-medium">{{ formError }}</p>
-          </div>
-
-          <!-- Register Button -->
-          <AppButton
-            variant="primary"
-            size="lg"
-            class="w-full"
-            :loading="isLoading"
-            label="Create Account"
+          <!-- Submit Button -->
+          <button
             type="submit"
-          />
+            :disabled="authStore.loading"
+            class="
+              w-full py-2 px-4 bg-blue-600 text-white font-medium rounded-lg
+              hover:bg-blue-700 transition-colors
+              disabled:opacity-50 disabled:cursor-not-allowed
+              flex items-center justify-center gap-2 mt-6
+            "
+          >
+            <span v-if="!authStore.loading">Create Account</span>
+            <span v-else>Creating...</span>
+          </button>
         </form>
 
-        <!-- Divider -->
-        <div class="my-6 flex items-center">
-          <div class="flex-1 border-t border-gray-300"></div>
-          <span class="px-4 text-gray-500 text-sm">Already a member?</span>
-          <div class="flex-1 border-t border-gray-300"></div>
-        </div>
-
         <!-- Login Link -->
-        <RouterLink
-          to="/login"
-          class="block w-full py-3 px-4 border-2 border-primary text-primary font-bold rounded-lg text-center hover:bg-primary hover:text-white transition-colors text-sm sm:text-base"
-        >
-          Sign In
-        </RouterLink>
+        <div class="mt-6 text-center">
+          <p class="text-gray-600 text-sm">
+            Already have an account?
+            <RouterLink to="/login" class="text-blue-600 hover:text-blue-700 font-medium">Sign In</RouterLink>
+          </p>
+        </div>
+      </div>
+
+      <!-- Footer -->
+      <div class="text-center mt-8">
+        <p class="text-blue-200 text-sm">© 2024 BioVax Intelligence. All rights reserved.</p>
       </div>
     </div>
   </div>
 </template>
 
-<script setup>
-import { ref, reactive } from 'vue'
+<script setup lang="ts">
+import { reactive } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/authStore'
-import { useToast } from '../composables/useToast'
-import {
-  validateEmail as validateEmailFormat,
-  validatePhone,
-  validatePassword,
-  validatePasswordMatch,
-  validateRequired,
-} from '../utils/validators'
-import AppInput from '../components/AppInput.vue'
-import AppButton from '../components/AppButton.vue'
+import { useAuthStore } from '@/stores'
 
-/**
- * RegisterView - User registration page with mobile responsiveness
- */
 const router = useRouter()
 const authStore = useAuthStore()
-const { success, error } = useToast()
 
-const fullName = ref('')
-const email = ref('')
-const phone = ref('')
-const password = ref('')
-const confirmPassword = ref('')
-const isLoading = ref(false)
-const formError = ref('')
-
-const errors = reactive({
-  fullName: '',
+const formData = reactive({
+  firstName: '',
+  lastName: '',
+  username: '',
   email: '',
   phone: '',
+  country: '',
+  organization: '',
   password: '',
-  confirmPassword: '',
 })
 
-/**
- * Validate form fields
- */
-const validateForm = () => {
-  let isValid = true
-
-  // Full Name
-  if (!validateRequired(fullName.value)) {
-    errors.fullName = 'Full name is required'
-    isValid = false
-  } else {
-    errors.fullName = ''
-  }
-
-  // Email
-  validateEmail()
-
-  // Phone
-  if (!validateRequired(phone.value)) {
-    errors.phone = 'Phone number is required'
-    isValid = false
-  } else if (!validatePhone(phone.value)) {
-    errors.phone = 'Invalid phone number'
-    isValid = false
-  } else {
-    errors.phone = ''
-  }
-
-  // Password
-  if (!validateRequired(password.value)) {
-    errors.password = 'Password is required'
-    isValid = false
-  } else {
-    const validation = validatePassword(password.value)
-    if (!validation.isValid) {
-      errors.password = validation.errors[0]
-      isValid = false
-    } else {
-      errors.password = ''
-    }
-  }
-
-  // Confirm Password
-  if (!validatePasswordMatch(password.value, confirmPassword.value)) {
-    errors.confirmPassword = 'Passwords do not match'
-    isValid = false
-  } else {
-    errors.confirmPassword = ''
-  }
-
-  return isValid
-}
-
-/**
- * Validate email
- */
-const validateEmail = () => {
-  if (!email.value) {
-    errors.email = 'Email is required'
-  } else if (!validateEmailFormat(email.value)) {
-    errors.email = 'Invalid email format'
-  } else {
-    errors.email = ''
-  }
-}
-
-/**
- * Handle registration
- */
 const handleRegister = async () => {
-  if (!validateForm()) {
+  authStore.error = null
+
+  // Validate all required fields
+  if (
+    !formData.firstName ||
+    !formData.lastName ||
+    !formData.username ||
+    !formData.email ||
+    !formData.phone ||
+    !formData.country ||
+    !formData.organization ||
+    !formData.password
+  ) {
+    authStore.error = 'Please fill in all fields'
     return
   }
 
-  isLoading.value = true
-  formError.value = ''
-
   try {
-    await authStore.register({
-      name: fullName.value,
-      email: email.value,
-      phoneNumber: phone.value,
-      password: password.value,
-    })
-
-    success('✅ Registration successful! Redirecting to login in 2 seconds...')
-    // Show success message before redirecting
-    setTimeout(() => {
-      router.push('/login')
-    }, 2000)
-  } catch (err) {
-    if (err.response?.status === 409) {
-      formError.value = 'Email already registered. Please login or use another email.'
-    } else {
-      formError.value = err.response?.data?.message || 'Registration failed. Please try again.'
-    }
-    error(formError.value)
-  } finally {
-    isLoading.value = false
+    await authStore.register(formData)
+    // Redirect to dashboard on success
+    await router.push('/dashboard')
+  } catch (error) {
+    console.error('Registration error:', error)
+    // Error message is set by authStore
   }
 }
 </script>

@@ -3,6 +3,7 @@ import { createPinia } from 'pinia'
 import VueApexCharts from 'vue3-apexcharts'
 import App from './App.vue'
 import router from './router'
+import { useAuthStore } from './stores'
 import './style.css'
 
 /**
@@ -26,6 +27,16 @@ app.use(router)
  */
 app.use(VueApexCharts)
 app.component('apexchart', VueApexCharts)
+
+/**
+ * Setup authentication event listeners
+ * Listen for logout events from axios interceptor
+ */
+window.addEventListener('auth:logout', async () => {
+  const authStore = useAuthStore()
+  authStore.clearAuth()
+  router.push('/login')
+})
 
 /**
  * Mount app

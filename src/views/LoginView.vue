@@ -24,15 +24,16 @@
 
         <!-- Form -->
         <form @submit.prevent="handleLogin" class="space-y-4">
-          <!-- Username -->
+          <!-- Email -->
           <div>
-            <label class="block text-sm font-medium text-gray-700 mb-2">Username</label>
+            <label class="block text-sm font-medium text-gray-700 mb-2">Email</label>
             <input
-              v-model="username"
-              type="text"
-              placeholder="Enter username"
+              v-model="email"
+              type="email"
+              placeholder="Enter email"
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
               :disabled="authStore.loading"
+              required
             />
           </div>
 
@@ -45,6 +46,7 @@
               placeholder="Enter password"
               class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition"
               :disabled="authStore.loading"
+              required
             />
           </div>
 
@@ -66,9 +68,9 @@
 
         <!-- Demo Credentials -->
         <div class="mt-6 p-4 bg-blue-50 rounded-lg">
-          <p class="text-sm text-blue-900 font-medium mb-2">Demo Credentials:</p>
-          <p class="text-sm text-blue-700">Username: <span class="font-mono font-bold">admin</span></p>
-          <p class="text-sm text-blue-700">Password: <span class="font-mono font-bold">admin</span></p>
+          <p class="text-sm text-blue-900 font-medium mb-2">Test Credentials:</p>
+          <p class="text-sm text-blue-700">Email: <span class="font-mono font-bold">kiptoo@gmail.com</span></p>
+          <p class="text-sm text-blue-700">Password: <span class="font-mono font-bold">test@13</span></p>
         </div>
       </div>
 
@@ -83,29 +85,30 @@
 <script setup lang="ts">
 import { ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '@/stores/authStore'
+import { useAuthStore } from '@/stores/auth.store'
 
 const router = useRouter()
 const authStore = useAuthStore()
 
-const username = ref('')
+const email = ref('')
 const password = ref('')
 
 const handleLogin = async () => {
-  router.push('/')
-  authStore.clearError()
+  authStore.error = null
 
-  if (!username.value || !password.value) {
-    authStore.error = 'Please enter both username and password'
+  if (!email.value || !password.value) {
+    authStore.error = 'Please enter both email and password'
     return
   }
 
-  const success = authStore.login(username.value, password.value)
-    await router.push('/')
-
-  if (success) {
-    // Redirect to dashboard
-    await router.push('/')
+  try {
+    await authStore.login(email.value, password.value)
+    console.log(email.value, password.value)
+    // Redirect to dashboard on success
+    await router.push('/dashboard')
+  } catch (error) {
+    console.error('Login error:', error)
+    // Error message is set by authStore
   }
 }
 </script>
