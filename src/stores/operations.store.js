@@ -64,7 +64,7 @@ export const useOperationsStore = defineStore('operations', {
 
       try {
         const response = await operationsService.getCHWs(params)
-        this.chws = response.data
+        this.chws = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch CHWs'
@@ -84,7 +84,7 @@ export const useOperationsStore = defineStore('operations', {
 
       try {
         const response = await operationsService.getTasks(params)
-        this.tasks = response.data
+        this.tasks = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch tasks'
@@ -104,7 +104,7 @@ export const useOperationsStore = defineStore('operations', {
 
       try {
         const response = await operationsService.getAlerts(params)
-        this.alerts = response.data
+        this.alerts = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch alerts'

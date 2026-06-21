@@ -1,6 +1,9 @@
 import { createRouter, createWebHistory } from 'vue-router'
 import { useAuthStore } from '@/stores'
 import LoginView from '../views/LoginView.vue'
+import RegisterView from '../views/RegisterView.vue'
+import ProfileView from '../views/ProfileView.vue'
+import UsersView from '../views/admin/UsersView.vue'
 import DashboardLayout from '../components/layout/DashboardLayout.vue'
 import ExecutiveOverviewDashboard from '../components/dashboard/ExecutiveOverviewDashboard.vue'
 import CitizenEngagementDashboard from '../components/dashboard/CitizenEngagementDashboard.vue'
@@ -9,7 +12,7 @@ import AIIntelligenceDashboard from '../components/dashboard/AIIntelligenceDashb
 import PublicHealthAnalyticsDashboard from '../components/dashboard/PublicHealthAnalyticsDashboard.vue'
 import OperationsDashboard from '../components/dashboard/OperationsDashboard.vue'
 import InteroperabilityDashboard from '../components/dashboard/InteroperabilityDashboard.vue'
-import AdministrationDashboard from '../components/dashboard/AdministrationDashboard.vue'
+// import AdministrationDashboard from '../components/dashboard/AdministrationDashboard.vue'
 import ComingSoon from '../components/dashboard/ComingSoon.vue'
 
 /**
@@ -21,6 +24,18 @@ const routes = [
     name: 'Login',
     component: LoginView,
     meta: { requiresAuth: false, title: 'Login - BioVax Intelligence' },
+  },
+  {
+    path: '/register',
+    name: 'Register',
+    component: RegisterView,
+    meta: { requiresAuth: false, title: 'Register - BioVax Intelligence' },
+  },
+  {
+    path: '/profile',
+    name: 'Profile',
+    component: ProfileView,
+    meta: { requiresAuth: true, title: 'My Profile - BioVax Intelligence' },
   },
   {
     path: '/',
@@ -189,16 +204,16 @@ const routes = [
         meta: { title: 'OpenHIM Exchange - BioVax Intelligence' },
       },
       // Administration
-      {
-        path: 'administration',
-        name: 'Administration',
-        component: AdministrationDashboard,
-        meta: { title: 'Administration - BioVax Intelligence' },
-      },
+      // {
+      //   path: 'administration',
+      //   name: 'Administration',
+      //   component: AdministrationDashboard,
+      //   meta: { title: 'Administration - BioVax Intelligence' },
+      // },
       {
         path: 'administration/users',
         name: 'Users',
-        component: ComingSoon,
+        component: UsersView,
         meta: { title: 'Users - BioVax Intelligence' },
       },
       {

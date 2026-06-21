@@ -36,6 +36,20 @@ const usersService = {
   },
 
   /**
+   * Create new user
+   * @param {Object} payload - User data
+   * @returns {Promise}
+   */
+  createUser: async (payload) => {
+    try {
+      const response = await axiosInstance.post('/users', payload)
+      return response.data
+    } catch (error) {
+      throw error
+    }
+  },
+
+  /**
    * Update user
    * @param {string} id - User ID
    * @param {Object} payload - Update data

@@ -48,7 +48,7 @@ export const useKnowledgeHubStore = defineStore('knowledgeHub', {
 
       try {
         const response = await knowledgeHubService.getArticles(params)
-        this.articles = response.data
+        this.articles = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch articles'

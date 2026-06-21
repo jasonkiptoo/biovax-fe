@@ -54,7 +54,7 @@ export const useAIStore = defineStore('ai', {
 
       try {
         const response = await aiService.getClassifications(params)
-        this.classifications = response.data
+        this.classifications = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch classifications'
@@ -74,7 +74,7 @@ export const useAIStore = defineStore('ai', {
 
       try {
         const response = await aiService.getMisinformation(params)
-        this.misinformation = response.data
+        this.misinformation = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch misinformation data'
@@ -94,7 +94,7 @@ export const useAIStore = defineStore('ai', {
 
       try {
         const response = await aiService.classify(payload)
-        this.classificationResult = response.data
+        this.classificationResult = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to classify content'

@@ -51,8 +51,8 @@ import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import { ArrowDownTrayIcon, ArrowLeftOnRectangleIcon } from '@heroicons/vue/24/outline'
 import { useDashboard } from '@/composables'
-import { useAuthStore } from '@/stores'
-import { analyticsService } from '@/services'
+import { useAuthStore } from '@/stores/auth.store'
+// import { analyticsService } from '@/services'
 
 const router = useRouter()
 const authStore = useAuthStore()
@@ -69,21 +69,22 @@ const formattedLastUpdated = computed(() => {
 
 const handleExport = async () => {
   exporting.value = true
-  try {
-    const blob = await analyticsService.exportDashboard('pdf')
-    const url = window.URL.createObjectURL(blob)
-    const a = document.createElement('a')
-    a.href = url
-    a.download = `dashboard-${new Date().toISOString().split('T')[0]}.pdf`
-    document.body.appendChild(a)
-    a.click()
-    window.URL.revokeObjectURL(url)
-    document.body.removeChild(a)
-  } catch (error) {
-    console.error('Export failed:', error)
-  } finally {
-    exporting.value = false
-  }
+  // console.log("")
+  // try {
+  //   const blob = await analyticsService.exportDashboard('pdf')
+  //   const url = window.URL.createObjectURL(blob)
+  //   const a = document.createElement('a')
+  //   a.href = url
+  //   a.download = `dashboard-${new Date().toISOString().split('T')[0]}.pdf`
+  //   document.body.appendChild(a)
+  //   a.click()
+  //   window.URL.revokeObjectURL(url)
+  //   document.body.removeChild(a)
+  // } catch (error) {
+  //   console.error('Export failed:', error)
+  // } finally {
+  //   exporting.value = false
+  // }
 }
 
 const handleLogout = () => {

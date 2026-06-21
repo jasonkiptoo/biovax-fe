@@ -9,7 +9,7 @@ export const usePublicHealthStore = defineStore('publicHealth', {
   state: () => {
     return {
       facilities: [],
-      coverage: null,
+      coverage: [],
       vaccines: [],
       regional: null,
       loading: false,
@@ -60,7 +60,7 @@ export const usePublicHealthStore = defineStore('publicHealth', {
 
       try {
         const response = await publicHealthService.getFacilities(params)
-        this.facilities = response.data
+        this.facilities = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch facilities'
@@ -80,7 +80,7 @@ export const usePublicHealthStore = defineStore('publicHealth', {
 
       try {
         const response = await publicHealthService.getCoverage(params)
-        this.coverage = response.data
+        this.coverage = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch coverage'
@@ -100,7 +100,7 @@ export const usePublicHealthStore = defineStore('publicHealth', {
 
       try {
         const response = await publicHealthService.getVaccines(params)
-        this.vaccines = response.data
+        this.vaccines = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch vaccines'
@@ -120,7 +120,7 @@ export const usePublicHealthStore = defineStore('publicHealth', {
 
       try {
         const response = await publicHealthService.getRegional(params)
-        this.regional = response.data
+        this.regional = response.data.items
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch regional data'

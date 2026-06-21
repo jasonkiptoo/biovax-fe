@@ -52,33 +52,34 @@ export const useServiceStore = defineStore('service', {
       try {
         const response = await servicesApi.getServices()
         console.log('Services API response:', response)
+
         
         // Handle different response formats
-        let data = response.data
-        if (data && typeof data === 'object') {
-          // If response has nested data property, use that
-          if (data.data && Array.isArray(data.data)) {
-            data = data.data
-          } else if (data.services && Array.isArray(data.services)) {
-            data = data.services
-          } else if (!Array.isArray(data)) {
-            // If it's an object but not array, try to find array in it
-            data = Object.values(data).find((val) => Array.isArray(val)) || []
-          }
-        }
-        
+        // let data = response.data.items
+        // if (data && typeof data === 'object') {
+        //   // If response has nested data property, use that
+        //   if (data.data && Array.isArray(data.data)) {
+        //     data = data.data
+        //   } else if (data.items && Array.isArray(data.items)) {
+        //     data = data.items
+        //   } else if (!Array.isArray(data)) {
+        //     // If it's an object but not array, try to find array in it
+        //     data = Object.values(data).find((val) => Array.isArray(val)) || []
+        //   }
+        // }
+        this.services = response.data.items
         // Map API fields to app fields
-        this.services = (Array.isArray(data) ? data : []).map((service) => ({
-          id: service.id,
-          name: service.serviceName || service.name || 'Service',
-          description: service.description || `Get ${service.serviceName || service.name}`,
-          price: service.pricing || service.price || 0,
-          originalPrice: service.pricing || service.price || 0, // Keep original for API calls
-          discountPercent: service.discountPercent || 0,
-          discount: service.discountPercent 
-            ? (service.pricing || service.price || 0) * (service.discountPercent / 100)
-            : 0,
-        }))
+        // this.services = (Array.isArray(data) ? data : []).map((service) => ({
+        //   id: service.id,
+        //   name: service.serviceName || service.name || 'Service',
+        //   description: service.description || `Get ${service.serviceName || service.name}`,
+        //   price: service.pricing || service.price || 0,
+        //   originalPrice: service.pricing || service.price || 0, // Keep original for API calls
+        //   discountPercent: service.discountPercent || 0,
+        //   discount: service.discountPercent 
+        //     ? (service.pricing || service.price || 0) * (service.discountPercent / 100)
+        //     : 0,
+        // }))
 
         // Cache services
         setStorageItem('services', JSON.stringify(this.services))

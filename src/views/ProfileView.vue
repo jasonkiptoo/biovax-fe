@@ -1,82 +1,200 @@
 <template>
-  <AppLayout>
-    <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
-      <!-- Back Navigation -->
-      <div class="flex items-center gap-4 mb-8">
-        <button
-          @click="goBack"
-          class="flex items-center gap-2 px-3 sm:px-4 py-2 text-primary font-semibold hover:bg-primary/5 rounded-lg transition-colors text-sm sm:text-base"
-        >
-          <span class="text-lg">←</span>
-          Back
-        </button>
-        <div class="border-l border-gray-300 h-6"></div>
-        <h1 class="text-3xl sm:text-4xl font-bold text-gray-800">My Profile</h1>
-      </div>
-
-      <!-- Profile Card -->
-      <div class="bg-white rounded-2xl shadow-md overflow-hidden">
-        <!-- Profile Header -->
-        <div class="bg-gradient-to-r from-primary to-primary-dark p-6 sm:p-8">
-          <div class="flex flex-col sm:flex-row items-center sm:items-end gap-4 sm:gap-6">
-            <div class="w-20 h-20 sm:w-24 sm:h-24 bg-white rounded-full flex items-center justify-center text-2xl sm:text-3xl font-bold text-primary flex-shrink-0">
-              {{ getInitials }}
-            </div>
-            <div class="text-center sm:text-left flex-grow">
-              <h2 class="text-2xl sm:text-3xl font-bold text-white">{{ user.name }}</h2>
-              <p class="text-orange-100 text-sm sm:text-base">Member since {{ memberSince }}</p>
-            </div>
+  <div class="flex-1 overflow-hidden flex flex-col">
+    <div class="flex-1 overflow-y-auto">
+      <div class="p-6 max-w-2xl mx-auto">
+        <!-- Header -->
+        <div class="mb-8 flex justify-between items-center">
+          <div>
+            <h1 class="text-3xl font-bold text-gray-900">My Profile</h1>
+            <p class="text-gray-600 mt-2">Manage your account settings</p>
           </div>
+          <button
+            @click="toggleEditMode"
+            v-if="!editMode"
+            class="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors"
+          >
+            Edit Profile
+          </button>
         </div>
 
-        <!-- Profile Info -->
-        <div class="p-6 sm:p-8 space-y-6">
-          <!-- Email -->
-          <div>
-            <label class="block text-xs sm:text-sm font-semibold text-gray-600 mb-2 uppercase tracking-wide">Email Address</label>
-            <p class="text-base sm:text-lg text-gray-800 bg-gray-50 rounded-lg p-3 sm:p-4">{{ user.email }}</p>
+        <!-- Profile Card -->
+        <div class="bg-white rounded-lg shadow overflow-hidden">
+          <!-- Profile Header -->
+          <div class="bg-gradient-to-r from-blue-900 to-blue-700 p-8">
+            <div class="flex items-center gap-6">
+              <div class="w-24 h-24 bg-blue-400 rounded-full flex items-center justify-center text-3xl font-bold text-white">
+                {{ getInitials }}
+              </div>
+              <div>
+                <h2 class="text-2xl font-bold text-white">{{ fullName }}</h2>
+                <p class="text-blue-200 text-sm">Member since {{ memberSince }}</p>
+                <p class="text-blue-100 text-sm mt-2">{{ user?.role || 'User' }}</p>
+              </div>
+            </div>
           </div>
 
-          <!-- Phone -->
-          <div>
-            <label class="block text-xs sm:text-sm font-semibold text-gray-600 mb-2 uppercase tracking-wide">Phone Number</label>
-            <p class="text-base sm:text-lg text-gray-800 bg-gray-50 rounded-lg p-3 sm:p-4">{{ user.phone || 'Not provided' }}</p>
+          <!-- Profile Info -->
+          <div class="p-8">
+            <div v-if="!editMode" class="space-y-6">
+              <!-- Display Mode -->
+              <div class="grid grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-2">First Name</label>
+                  <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.firstName || '—' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-2">Last Name</label>
+                  <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.lastName || '—' }}</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-2">Email Address</label>
+                <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.email || '—' }}</p>
+              </div>
+
+              <div class="grid grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-2">Phone</label>
+                  <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.phone || '—' }}</p>
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-600 mb-2">Country</label>
+                  <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.country || '—' }}</p>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-600 mb-2">Organization</label>
+                <p class="text-lg text-gray-900 bg-gray-50 rounded p-3">{{ user?.organization || '—' }}</p>
+              </div>
+
+              <div class="border-t pt-6">
+                <div class="bg-blue-50 p-4 rounded-lg mb-4">
+                  <p class="text-sm text-blue-900 font-medium">Change Password</p>
+                  <p class="text-xs text-blue-700 mt-1">Ready for implementation</p>
+                </div>
+
+                <button
+                  @click="handleLogout"
+                  class="w-full px-4 py-2 bg-red-600 text-white rounded-lg hover:bg-red-700 transition-colors font-medium"
+                >
+                  Logout
+                </button>
+              </div>
+            </div>
+
+            <!-- Edit Mode -->
+            <form v-else @submit.prevent="handleSave" class="space-y-6">
+              <div class="grid grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">First Name</label>
+                  <input
+                    v-model="formData.firstName"
+                    type="text"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Last Name</label>
+                  <input
+                    v-model="formData.lastName"
+                    type="text"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Email Address</label>
+                <input
+                  v-model="formData.email"
+                  type="email"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+
+              <div class="grid grid-cols-2 gap-6">
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Phone</label>
+                  <input
+                    v-model="formData.phone"
+                    type="tel"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+                <div>
+                  <label class="block text-sm font-medium text-gray-700 mb-2">Country</label>
+                  <input
+                    v-model="formData.country"
+                    type="text"
+                    class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-sm font-medium text-gray-700 mb-2">Organization</label>
+                <input
+                  v-model="formData.organization"
+                  type="text"
+                  class="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                />
+              </div>
+
+              <div class="flex gap-4 pt-6 border-t">
+                <button
+                  type="button"
+                  @click="toggleEditMode"
+                  class="flex-1 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50 font-medium"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="flex-1 px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 font-medium"
+                >
+                  Save Changes
+                </button>
+              </div>
+            </form>
           </div>
-
-          <!-- Divider -->
-          <div class="border-t border-gray-200 pt-6"></div>
-
-          <!-- Logout Button -->
-          <AppButton variant="danger" size="lg" class="w-full" label="Logout" @click="handleLogout" />
         </div>
       </div>
     </div>
-  </AppLayout>
+  </div>
 </template>
 
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useRouter } from 'vue-router'
-import { useAuthStore } from '../stores/authStore'
-import { useToast } from '../composables/useToast'
-import AppLayout from '../layouts/AppLayout.vue'
-import AppButton from '../components/AppButton.vue'
+import { useAuthStore } from '@/stores'
 
 /**
- * ProfileView - User profile management with mobile responsiveness
+ * ProfileView - User profile management
  */
 const router = useRouter()
 const authStore = useAuthStore()
-const { success } = useToast()
 
-const goBack = () => {
-  router.back()
-}
+const editMode = ref(false)
+const formData = ref({
+  firstName: '',
+  lastName: '',
+  email: '',
+  phone: '',
+  organization: '',
+  country: '',
+})
 
-const user = computed(() => authStore.user || {})
+const user = computed(() => authStore.currentUser)
+
+const fullName = computed(() => {
+  if (!user.value) return 'User'
+  return `${user.value.firstName || ''} ${user.value.lastName || ''}`.trim()
+})
 
 const getInitials = computed(() => {
-  const name = user.value.name || user.value.email || 'U'
+  const name = fullName.value || user.value?.email || 'U'
   return name
     .split(' ')
     .map((n) => n[0])
@@ -86,18 +204,63 @@ const getInitials = computed(() => {
 })
 
 const memberSince = computed(() => {
-  return new Date().toLocaleDateString('en-US', {
+  if (!user.value?.createdAt) {
+    return new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long' })
+  }
+  return new Date(user.value.createdAt).toLocaleDateString('en-US', {
     year: 'numeric',
     month: 'long',
   })
 })
 
-/**
- * Handle logout
- */
-const handleLogout = () => {
-  authStore.logout()
-  success('Logged out successfully')
-  router.push('/login')
+onMounted(async () => {
+  if (authStore.isLoggedIn && !user.value) {
+    try {
+      await authStore.loadProfile()
+    } catch (error) {
+      console.error('Failed to load profile:', error)
+    }
+  }
+  if (user.value) {
+    updateFormData()
+  }
+})
+
+const updateFormData = () => {
+  if (user.value) {
+    formData.value = {
+      firstName: user.value.firstName || '',
+      lastName: user.value.lastName || '',
+      email: user.value.email || '',
+      phone: user.value.phone || '',
+      organization: user.value.organization || '',
+      country: user.value.country || '',
+    }
+  }
+}
+
+const toggleEditMode = () => {
+  editMode.value = !editMode.value
+  if (!editMode.value) {
+    updateFormData()
+  }
+}
+
+const handleSave = async () => {
+  // TODO: Implement profile update via service
+  editMode.value = false
+}
+
+const handleLogout = async () => {
+  try {
+    await authStore.logout()
+    router.push('/login')
+  } catch (error) {
+    console.error('Logout failed:', error)
+  }
+}
+
+const goBack = () => {
+  router.back()
 }
 </script>
