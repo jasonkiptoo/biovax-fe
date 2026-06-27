@@ -22,21 +22,21 @@
           "name": "WhatsApp Queries",
           "icon": "ChatBubbleLeftIcon",
           "route": "/dashboard/citizen-engagement/whatsapp",
-          "component": "ComingSoon"
+          "component": "WhatsAppDashboard"
         },
         {
           "id": "ussd-analytics",
           "name": "USSD Analytics",
           "icon": "PhoneIcon",
           "route": "/dashboard/citizen-engagement/ussd",
-          "component": "ComingSoon"
+          "component": "USSDDashboard"
         },
         {
           "id": "sms-analytics",
           "name": "SMS Analytics",
           "icon": "EnvelopeIcon",
           "route": "/dashboard/citizen-engagement/sms",
-          "component": "ComingSoon"
+          "component": "SMSDashboard"
         }
       ]
     },
@@ -208,7 +208,7 @@
           "name": "Users",
           "icon": "UsersIcon",
           "route": "/dashboard/administration/users",
-          "component": "ComingSoon"
+          "component": "AdminUsers"
         },
         {
           "id": "roles",
@@ -225,6 +225,15 @@
           "component": "ComingSoon"
         }
       ]
+    },
+    {
+      "id": "profile",
+      "name": "My Profile",
+      "icon": "UserCircleIcon",
+      "route": "/dashboard/profile",
+      "component": "ProfileView",
+      "description": "Manage your profile and settings",
+      "children": []
     }
   ]
 }

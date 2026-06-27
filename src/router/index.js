@@ -12,7 +12,10 @@ import AIIntelligenceDashboard from '../components/dashboard/AIIntelligenceDashb
 import PublicHealthAnalyticsDashboard from '../components/dashboard/PublicHealthAnalyticsDashboard.vue'
 import OperationsDashboard from '../components/dashboard/OperationsDashboard.vue'
 import InteroperabilityDashboard from '../components/dashboard/InteroperabilityDashboard.vue'
-// import AdministrationDashboard from '../components/dashboard/AdministrationDashboard.vue'
+import WhatsAppDashboard from '../components/dashboard/WhatsAppDashboard.vue'
+import SMSDashboard from '../components/dashboard/SMSDashboard.vue'
+import USSDDashboard from '../components/dashboard/USSDDashboard.vue'
+import AdminUsers from '../components/dashboard/AdminUsers.vue'
 import ComingSoon from '../components/dashboard/ComingSoon.vue'
 
 /**
@@ -63,19 +66,19 @@ const routes = [
       {
         path: 'citizen-engagement/whatsapp',
         name: 'WhatsAppQueries',
-        component: ComingSoon,
+        component: WhatsAppDashboard,
         meta: { title: 'WhatsApp Queries - BioVax Intelligence' },
       },
       {
         path: 'citizen-engagement/ussd',
         name: 'USSDAnalytics',
-        component: ComingSoon,
+        component: USSDDashboard,
         meta: { title: 'USSD Analytics - BioVax Intelligence' },
       },
       {
         path: 'citizen-engagement/sms',
         name: 'SMSAnalytics',
-        component: ComingSoon,
+        component: SMSDashboard,
         meta: { title: 'SMS Analytics - BioVax Intelligence' },
       },
       // Knowledge Hub
@@ -204,17 +207,11 @@ const routes = [
         meta: { title: 'OpenHIM Exchange - BioVax Intelligence' },
       },
       // Administration
-      // {
-      //   path: 'administration',
-      //   name: 'Administration',
-      //   component: AdministrationDashboard,
-      //   meta: { title: 'Administration - BioVax Intelligence' },
-      // },
       {
         path: 'administration/users',
-        name: 'Users',
-        component: UsersView,
-        meta: { title: 'Users - BioVax Intelligence' },
+        name: 'AdminUsers',
+        component: AdminUsers,
+        meta: { title: 'User Management - BioVax Intelligence' },
       },
       {
         path: 'administration/roles',
@@ -227,6 +224,12 @@ const routes = [
         name: 'AuditLogs',
         component: ComingSoon,
         meta: { title: 'Audit Logs - BioVax Intelligence' },
+      },
+      {
+        path: 'profile',
+        name: 'DashboardProfile',
+        component: ProfileView,
+        meta: { title: 'My Profile - BioVax Intelligence' },
       },
     ],
   },

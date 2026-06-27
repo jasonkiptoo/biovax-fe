@@ -38,3 +38,11 @@ export { useInteroperabilityStore } from './interoperability.store'
 
 // Filters
 export { useFiltersStore } from './filters.store'
+
+// New modules
+export { useWhatsAppStore } from './whatsapp.store'
+export { useSMSStore } from './sms.store'
+export { useUSSDStore } from './ussd.store'
+export { useCitizenEngagementStore } from './citizenEngagement.store'
+export { useAdminStore } from './admin.store'
+export { useProfileStore } from './profile.store'

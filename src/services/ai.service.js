@@ -13,7 +13,7 @@ const aiService = {
   getClassifications: async (params = {}) => {
     try {
       const response = await axiosInstance.get('/ai/classifications', { params })
-      return response.data
+      return response.data.items
     } catch (error) {
       throw error
     }
