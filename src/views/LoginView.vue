@@ -69,14 +69,14 @@
         <!-- Demo Credentials -->
         <div class="mt-6 p-4 bg-blue-50 rounded-lg">
           <p class="text-sm text-blue-900 font-medium mb-2">Test Credentials:</p>
-          <p class="text-sm text-blue-700">Email: <span class="font-mono font-bold">kiptoo@gmail.com</span></p>
-          <p class="text-sm text-blue-700">Password: <span class="font-mono font-bold">test@13</span></p>
+          <p class="text-sm text-blue-700">Email: <span class="font-mono font-bold">admin@admin.com</span></p>
+          <p class="text-sm text-blue-700">Password: <span class="font-mono font-bold">test@123</span></p>
         </div>
       </div>
 
       <!-- Footer -->
       <div class="text-center mt-8">
-        <p class="text-blue-200 text-sm">© 2024 BioVax Intelligence. All rights reserved.</p>
+        <p class="text-blue-200 text-sm">©  BioVax Intelligence. All rights reserved.</p>
       </div>
     </div>
   </div>
