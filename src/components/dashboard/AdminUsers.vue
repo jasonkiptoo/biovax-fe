@@ -77,7 +77,7 @@
               </thead>
               <tbody>
                 <tr v-for="user in filteredUsers" :key="user.id" class="border-b border-gray-100 hover:bg-gray-50">
-                  <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ user.name }}</td>
+                  <td class="px-6 py-4 text-sm font-medium text-gray-900">{{ user.firstName }} {{user.lastName}}</td>
                   <td class="px-6 py-4 text-sm text-gray-700">{{ user.email }}</td>
                   <td class="px-6 py-4">
                     <span :class="['inline-block px-3 py-1 rounded-full text-xs font-medium',

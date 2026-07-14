@@ -55,7 +55,8 @@ export const useWhatsAppStore = defineStore('whatsapp', {
 
       try {
         const response = await whatsappService.getAnalytics(params)
-        this.analytics = response.data
+        const payload = response?.data ?? response
+        this.analytics = payload?.data ?? payload
         this.lastUpdated = new Date()
         return response
       } catch (error) {
@@ -76,13 +77,13 @@ export const useWhatsAppStore = defineStore('whatsapp', {
 
       try {
         const response = await whatsappService.submitQuery(data)
-        this.currentQuery = response.data
-        
-        // Add to history
+        const payload = response?.data ?? response
+        this.currentQuery = payload?.data ?? payload
+
         if (this.queryHistory && Array.isArray(this.queryHistory)) {
-          this.queryHistory.unshift(response.data)
+          this.queryHistory.unshift(this.currentQuery)
         }
-        
+
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to submit query'
@@ -102,11 +103,15 @@ export const useWhatsAppStore = defineStore('whatsapp', {
 
       try {
         const response = await whatsappService.getQueryHistory(params)
-        const data = response.data
+        const payload = response?.data ?? response
+        const data = payload?.data ?? payload
 
-        // Handle pagination response
         if (Array.isArray(data?.items)) {
           this.queryHistory = data.items
+        } else if (Array.isArray(data?.messages)) {
+          this.queryHistory = data.messages
+        } else if (Array.isArray(data?.history)) {
+          this.queryHistory = data.history
         } else if (Array.isArray(data)) {
           this.queryHistory = data
         } else {
@@ -117,6 +122,25 @@ export const useWhatsAppStore = defineStore('whatsapp', {
         return response
       } catch (error) {
         this.error = error.response?.data?.message || 'Failed to fetch query history'
+        throw error
+      } finally {
+        this.loading = false
+      }
+    },
+
+    /**
+     * Escalate a WhatsApp conversation to a health worker
+     * @param {Object} data - Escalation payload
+     */
+    async escalateMessage(data = {}) {
+      this.loading = true
+      this.error = null
+
+      try {
+        const response = await whatsappService.escalateMessage(data)
+        return response
+      } catch (error) {
+        this.error = error.response?.data?.message || 'Failed to escalate conversation'
         throw error
       } finally {
         this.loading = false

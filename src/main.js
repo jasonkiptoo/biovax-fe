@@ -3,7 +3,7 @@ import { createPinia } from 'pinia'
 import VueApexCharts from 'vue3-apexcharts'
 import App from './App.vue'
 import router from './router'
-import { useAuthStore } from './stores'
+import { useAuthStore, useThemeStore } from './stores'
 import './style.css'
 
 /**
@@ -27,6 +27,12 @@ app.use(router)
  */
 app.use(VueApexCharts)
 app.component('apexchart', VueApexCharts)
+
+/**
+ * Apply persisted theme as early as possible
+ */
+const themeStore = useThemeStore()
+themeStore.initTheme()
 
 /**
  * Setup authentication event listeners

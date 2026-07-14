@@ -8,8 +8,19 @@ import { TOKEN_KEYS } from '@/core/http/constants'
  */
 export const useAuthStore = defineStore('auth', {
   state: () => {
+    let initialUser = null
+    try {
+      const storedUser = localStorage.getItem(TOKEN_KEYS.USER)
+      if (storedUser) {
+        initialUser = JSON.parse(storedUser)
+      }
+    } catch (error) {
+      console.warn('Failed to parse stored user data', error)
+      initialUser = null
+    }
+
     return {
-      user: null,
+      user: initialUser,
       accessToken: localStorage.getItem(TOKEN_KEYS.ACCESS_TOKEN),
       refreshToken: localStorage.getItem(TOKEN_KEYS.REFRESH_TOKEN),
       isAuthenticated: !!localStorage.getItem(TOKEN_KEYS.ACCESS_TOKEN),
@@ -53,6 +64,9 @@ export const useAuthStore = defineStore('auth', {
         const response = await authService.register(payload)
         this.setTokens(response.accessToken, response.refreshToken)
         this.user = response.user
+        if (response.user) {
+          localStorage.setItem(TOKEN_KEYS.USER, JSON.stringify(response.user))
+        }
         this.isAuthenticated = true
         return response
       } catch (error) {
@@ -78,6 +92,9 @@ export const useAuthStore = defineStore('auth', {
         console.log("res", response)
         this.setTokens(response.accessToken, response.refreshToken)
         this.user = response.user
+        if (response.user) {
+          localStorage.setItem(TOKEN_KEYS.USER, JSON.stringify(response.user))
+        }
         this.isAuthenticated = true
         return response
       } catch (error) {

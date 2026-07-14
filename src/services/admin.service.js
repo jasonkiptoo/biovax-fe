@@ -12,7 +12,7 @@ const adminService = {
    */
   getUsers: async (params = {}) => {
     try {
-      const response = await axiosInstance.get('/admin/users', { params })
+    const response = await axiosInstance.get('/users', { params })
       return response.data
     } catch (error) {
       throw error

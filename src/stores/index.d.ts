@@ -1,0 +1,21 @@
+declare module '@/stores' {
+  export function useAuthStore(): any
+  export function useDashboardStore(): any
+  export function useAlertsStore(): any
+  export function useAIStore(): any
+  export function usePublicHealthStore(): any
+  export function useKnowledgeHubStore(): any
+  export function useOperationsStore(): any
+  export function useUsersStore(): any
+  export function useTrainingStore(): any
+  export function useResearchStore(): any
+  export function useInteroperabilityStore(): any
+  export function useFiltersStore(): any
+  export function useWhatsAppStore(): any
+  export function useSMSStore(): any
+  export function useUSSDStore(): any
+  export function useCitizenEngagementStore(): any
+  export function useAdminStore(): any
+  export function useProfileStore(): any
+  export function useThemeStore(): any
+}
