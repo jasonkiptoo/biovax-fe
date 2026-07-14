@@ -22,7 +22,7 @@ export const HTTP_STATUS = {
 /**
  * API Base URL from environment
  */
-export const API_BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+export const API_BASE_URL = import.meta.env.VITE_API_URL || 'https://biovax-be.onrender.com/api/v1'
 
 /**
  * Request timeout in milliseconds

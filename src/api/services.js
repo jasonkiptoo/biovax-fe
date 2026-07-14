@@ -11,7 +11,7 @@ import axios from 'axios'
  * @returns {Promise} List of services
  */
 export const getServices = () => {
-  const apiUrl = import.meta.env.VITE_API_URL || 'http://localhost:8000/api/v1'
+  const apiUrl = import.meta.env.VITE_API_URL || 'https://biovax-be.onrender.com/api/v1'
   return axios.get(`${apiUrl}/service/services`, {
     timeout: 10000,
     headers: {
